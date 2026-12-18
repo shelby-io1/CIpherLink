@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>CipherLink | Secure file transfer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#transfer" aria-label="CipherLink home"><span class="brand-mark">C</span><span>CipherLink</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="transfer">File transfer</button>
+        <button class="nav-link" data-page="classical">Classical lab</button>
+        <button class="nav-link" data-page="public">Public key lab</button>
+        <button class="nav-link" data-page="audit">Audit</button>
+      </nav>
+      <div class="connection"><span class="status-dot"></span><span id="identity-status">Checking identities</span></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page active" id="page-transfer">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">INFORMATION SECURITY PROJECT</p>
+          <h1>Secure file transfer</h1>
+          <p class="lede">Encrypt a file for a registered recipient, then verify and decrypt a bundle.</p>
+        </div>
+        <button class="button secondary" id="setup-button">Initialize identities</button>
+      </div>
+
+      <div class="transfer-grid">
+        <section class="panel" aria-labelledby="encrypt-title">
+          <div class="panel-heading"><div><p class="eyebrow">OUTGOING</p><h2 id="encrypt-title">Encrypt a file</h2></div><span class="step-number">01</span></div>
+          <form id="encrypt-form" class="form-stack">
+            <label>Sender<select name="sender" id="sender"></select></label>
+            <label>Recipient<select name="receiver" id="receiver"></select></label>
+            <label>Authenticated cipher<select name="cipher"><option>AES-256-GCM</option><option>ChaCha20-Poly1305</option></select></label>
+            <div class="file-row"><div><span class="field-label">File to share</span><span class="file-name" id="source-name">No file selected</span></div><label class="button secondary file-button">Browse<input id="source-file" name="file" type="file" required></label></div>
+            <p class="help">The file key is protected for the recipient. The sender signs the transfer manifest.</p>
+            <button class="button primary" type="submit">Encrypt and download bundle <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="notice" id="encrypt-notice" role="status" hidden></div>
+        </section>
+
+        <section class="panel" aria-labelledby="decrypt-title">
+          <div class="panel-heading"><div><p class="eyebrow">INCOMING</p><h2 id="decrypt-title">Verify a bundle</h2></div><span class="step-number">02</span></div>
+          <form id="decrypt-form" class="form-stack">
+            <label>Recipient<select name="receiver" id="decrypt-receiver"></select></label>
+            <div class="file-row"><div><span class="field-label">Encrypted bundle</span><span class="file-name" id="bundle-name">No bundle selected</span></div><label class="button secondary file-button">Choose bundle<input id="bundle-file" name="bundle" type="file" accept=".sfs,.json,application/json" required></label></div>
+            <p class="help">The certificate, signature, authenticated encryption, and SHA-256 digest are checked before download.</p>
+            <button class="button primary" type="submit">Verify and decrypt <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="notice" id="decrypt-notice" role="status" hidden></div>
+        </section>
+      </div>
+
+      <section class="security-strip"><span class="security-icon">✓</span><p><strong>Local processing</strong><span>Your files and keys stay on this computer. CipherLink runs on 127.0.0.1.</span></p><span class="security-meta">AES-GCM · RSA-OAEP · Ed25519</span></section>
+    </section>
+
+    <section class="page" id="page-classical">
+      <div class="page-heading"><div><p class="eyebrow">EDUCATIONAL DEMONSTRATION</p><h1>Classical ciphers</h1><p class="lede">Explore Caesar and Vigenère transformations. These ciphers are not suitable for protecting files.</p></div></div>
+      <section class="panel lab-panel"><div class="panel-heading"><div><p class="eyebrow">CIPHER WORKSPACE</p><h2>Round trip</h2></div></div>
+        <form id="classical-form" class="form-stack">
+          <div class="field-grid"><label>Method<select name="method"><option>Caesar</option><option>Vigenere</option></select></label><label>Shift or key<input name="key" value="3" required></label></div>
+          <label>Message<textarea name="text" rows="5">Meet me at the library at noon.</textarea></label>
+          <button class="button primary" type="submit">Run cipher</button>
+        </form><div id="classical-result" class="result-box" hidden></div>
+      </section>
+    </section>
+
+    <section class="page" id="page-public">
+      <div class="page-heading"><div><p class="eyebrow">EDUCATIONAL DEMONSTRATIONS</p><h1>Public key lab</h1><p class="lede">Explore key agreement, public-key encryption, and cryptographic arithmetic.</p></div></div>
+      <div class="demo-grid">
+        <section class="panel demo-card"><p class="eyebrow">KEY AGREEMENT</p><h2>ECDH</h2><p>Derive the same shared key independently with P-256 and HKDF-SHA256.</p><button class="button secondary" data-demo="ecdh">Run demonstration</button></section>
+        <section class="panel demo-card"><p class="eyebrow">PUBLIC-KEY ENCRYPTION</p><h2>ElGamal</h2><p>Review an educational encryption and decryption round trip with small values.</p><button class="button secondary" data-demo="elgamal">Run demonstration</button></section>
+        <section class="panel demo-card"><p class="eyebrow">ARITHMETIC</p><h2>Cryptography math</h2><p>See examples of GCD, modular exponentiation, and modular inverse.</p><button class="button secondary" data-demo="math">Show examples</button></section>
+        <section class="panel demo-card"><p class="eyebrow">AUTHENTICATION</p><h2>Security checks</h2><p>Check wrong-key, modified ciphertext, invalid-signature, and audit tampering rejection.</p><button class="button secondary" data-demo="security">Run checks</button></section>
+        <section class="panel demo-card"><p class="eyebrow">KEY AUTHENTICATION</p><h2>Key substitution</h2><p>See how an unauthenticated replacement public key exposes a wrapped file key.</p><button class="button secondary" data-demo="substitution">Run demonstration</button></section>
+      </div>
+      <pre class="result-box demo-output" id="demo-result" hidden></pre>
+    </section>
+
+    <section class="page" id="page-audit">
+      <div class="page-heading"><div><p class="eyebrow">LOCAL INTEGRITY LOG</p><h1>Audit records</h1><p class="lede">Successful transfers append to a hash-linked local record chain.</p></div><button id="validate-audit" class="button secondary">Validate chain</button></div>
+      <section class="panel audit-panel"><div id="audit-summary" class="audit-summary">Loading records…</div><div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th>Sender</th><th>Recipient</th><th>File</th><th>SHA-256</th></tr></thead><tbody id="audit-records"></tbody></table></div></section>
+      <div class="notice" id="audit-notice" role="status" hidden></div>
+    </section>
+
+    <footer class="site-footer"><span>CipherLink · Academic security prototype</span><span>Local demo environment</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

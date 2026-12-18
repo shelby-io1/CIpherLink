@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+project_data/
+*.sfs
+received_*
+.cipherlink_build/
+.pytest_cache/
