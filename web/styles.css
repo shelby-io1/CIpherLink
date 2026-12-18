@@ -97,6 +97,10 @@ td { color: #dedad4; }
 td.hash { color: var(--subtle); font-family: "SFMono-Regular", Consolas, monospace; }
 .empty-row { padding: 24px 18px; color: var(--subtle); text-align: center; }
 .site-footer { margin-top: 28px; padding: 15px 0 0; border-top: 1px solid #292725; display: flex; justify-content: space-between; color: var(--subtle); font-size: 11px; }
+.site-footer strong { color: var(--muted); font-weight: 550; }
+.footer-links { display: flex; gap: 18px; }
+.footer-links a { color: var(--muted); text-decoration: none; transition: color .15s; }
+.footer-links a:hover { color: var(--accent); }
 [hidden] { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
