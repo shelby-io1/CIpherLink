@@ -11,11 +11,14 @@ function showNotice(element, message, kind = "") {
 async function api(path, options = {}) {
   const response = await fetch(path, options);
   const type = response.headers.get("content-type") || "";
+  const isDownload = response.headers.has("content-disposition");
   if (!response.ok) {
     const payload = type.includes("json") ? await response.json() : { error: await response.text() };
     throw new Error(payload.error || "The request could not be completed.");
   }
-  return { response, payload: type.includes("json") ? await response.json() : null };
+  // Bundle downloads are JSON files too, but their body must remain unread
+  // until the caller consumes it as a Blob for the browser download.
+  return { response, payload: !isDownload && type.includes("json") ? await response.json() : null };
 }
 
 function setPage(name) {
